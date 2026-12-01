@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061426">
+<title>E-MEDICINE AI</title>
+<style>
+:root{--bg:#061426;--side:#091D35;--blue:#087CFF;--cy:#00D9E8;--card:#102943;--tx:#F5FAFF;--tx2:#91A8BE;--dng:#FF6678;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:radial-gradient(800px 480px at 85% -8%,#087cff33,transparent),radial-gradient(600px 400px at 0 100%,#00d9e81a,transparent),var(--bg);color:var(--tx);font:14px/1.5 system-ui,"Segoe UI","Noto Sans Sinhala","Noto Sans Tamil",sans-serif;display:flex;overflow:hidden;padding:env(safe-area-inset-top) 0 0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+aside{width:240px;background:var(--side);border-right:1px solid #00d9e81f;display:flex;flex-direction:column;flex-shrink:0}
+.lg{display:flex;gap:10px;align-items:center;padding:18px 15px;font-weight:700}.lg b{color:var(--cy)}
+.lg i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cy));display:grid;place-items:center;font-style:normal}
+nav{padding:4px 10px;overflow:auto;flex:1}nav button{display:flex;gap:12px;width:100%;padding:10px 12px;margin:2px 0;border:0;background:none;border-radius:11px;color:var(--tx2);text-align:left}
+nav button.on{background:linear-gradient(90deg,#00d9e826,transparent);color:var(--cy);box-shadow:inset 2px 0 var(--cy)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid #00d9e81a}
+.sp{flex:1}.pill{background:var(--card);border:1px solid #00d9e83a;border-radius:11px;padding:8px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cy));display:grid;place-items:center;font-weight:700;border:0}
+main{flex:1;overflow:auto;padding:20px}h1{font-size:22px}h2{font-size:15px;margin-bottom:8px}.sub{color:var(--tx2);margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:14px}
+.card{background:linear-gradient(155deg,#102943f2,#0c2038cc);border:1px solid #00d9e82a;border-radius:20px;padding:16px;box-shadow:0 8px 30px #0006}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#087cff44,#00d9e822 60%,#102943)}
+.orb{width:70px;height:70px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 32% 28%,#fff9,var(--cy) 30%,var(--blue) 75%);box-shadow:0 0 40px #00d9e8aa}
+.btn{background:linear-gradient(135deg,var(--blue),var(--cy));border:0;border-radius:11px;padding:9px 16px;font-weight:600;color:#031020}
+.btn.g{background:none;color:var(--cy);border:1px solid #00d9e866}
+.li{padding:8px 4px;border-bottom:1px solid #00d9e81a;cursor:pointer}.mut{color:var(--tx2)}
+.warn{border:1px solid #ff667866;background:#ff66781a;border-radius:12px;padding:9px 13px;margin-bottom:12px;font-size:13px}
+.note{border:1px solid #00d9e844;background:#00d9e812;border-radius:12px;padding:9px 13px;margin-bottom:12px;font-size:13px;color:var(--tx2)}
+.chat{display:grid;grid-template-columns:210px 1fr;gap:14px;height:calc(100% - 8px)}
+.col{display:flex;flex-direction:column;min-height:0}.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:82%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#16385a;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,var(--blue),#0a9fc4)}
+.in{display:flex;gap:8px;margin-top:10px}.in input,.f{flex:1;background:#061426;border:1px solid #00d9e83a;border-radius:12px;padding:10px 12px;min-width:0}
+.tag{padding:2px 9px;border-radius:99px;font-size:11px;background:#00d9e820;color:var(--cy)}
+.auth{max-width:420px;margin:5vh auto}.auth input{width:100%;margin:6px 0}.error{color:#ff9aa7;margin-top:10px}
+.bn{display:none}
+@media(max-width:760px){aside{display:none}main{padding:14px 14px 84px}.chat{grid-template-columns:1fr}.chat>.card:first-child{display:none}header .hd{display:none}
+.bn{display:flex;position:fixed;bottom:0;left:0;right:0;background:#091D35f2;border-top:1px solid #00d9e833;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
+.bn button{flex:1;background:none;border:0;color:var(--tx2);padding:6px 0;min-height:48px;font-size:11px}.bn button.on{color:var(--cy)}.bn span{display:block;font-size:19px}
+.hero{flex-direction:column;text-align:center}}
+</style>
+<!-- Firebase Web SDK (compat build for a simple single-file starter) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<aside><div class="lg"><i>✚</i><span>E-MEDICINE <b>AI</b></span></div><nav id="nav"></nav></aside>
+<div class="main">
+<header><button class="pill" id="menuBtn" aria-label="Menu">☰</button><div class="sp"></div>
+<select class="pill" id="lang" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>
+<button class="pill" id="accountBtn">Account</button></header>
+<main id="view"></main></div><div class="bn" id="bottomNav"></div>
+
+<script>
+// 1) Paste your Firebase Web App config here (Firebase Console > Project settings > Your apps).
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  appId: "PASTE_FIREBASE_APP_ID"
+};
+// 2) After deploying the Cloud Function, paste its HTTPS URL here.
+const CHAT_API_URL = "PASTE_DEPLOYED_CHAT_FUNCTION_URL";
+
+const configured = FIREBASE_CONFIG.apiKey !== "PASTE_FIREBASE_WEB_API_KEY" &&
+                   FIREBASE_CONFIG.projectId !== "PASTE_PROJECT_ID";
+let auth, db, currentUser = null, currentPage = 0, currentConversationId = null;
+let language = "en";
+const $ = s => document.querySelector(s);
+const labels = {
+ en:["Dashboard","AI Doctor","Symptom Information","Medicine Library","Health Articles","Health History","Saved Information","Settings","Help Center"],
+ si:["උපකරණ පුවරුව","AI සහායකයා","රෝග ලක්ෂණ තොරතුරු","ඖෂධ පුස්තකාලය","සෞඛ්‍ය ලිපි","සෞඛ්‍ය ඉතිහාසය","සුරැකි තොරතුරු","සැකසුම්","උපකාර මධ්‍යස්ථානය"],
+ ta:["டாஷ்போர்டு","AI உதவியாளர்","அறிகுறி தகவல்","மருந்து நூலகம்","சுகாதார கட்டுரைகள்","சுகாதார வரலாறு","சேமித்த தகவல்","அமைப்புகள்","உதவி மையம்"]
+};
+const icons=["▦","✦","🩺","💊","📰","🕘","🔖","⚙","❓"];
+const disclaimer = {
+ en:"General health education only. Not a diagnosis or a replacement for a qualified health professional. For an emergency in Sri Lanka, call 1990.",
+ si:"මෙය සාමාන්‍ය සෞඛ්‍ය අධ්‍යාපනය සඳහා පමණි. රෝග විනිශ්චයක් හෝ සුදුසුකම් ලත් සෞඛ්‍ය වෘත්තිකයෙකුගේ උපදෙස් වෙනුවට භාවිතා නොකරන්න. ශ්‍රී ලංකාවේ හදිසි අවස්ථාවක 1990 අමතන්න.",
+ ta:"இது பொது சுகாதாரக் கல்விக்காக மட்டுமே. நோயறிதலோ தகுதியான சுகாதார நிபுணரின் ஆலோசனைக்கு மாற்றோ அல்ல. இலங்கையில் அவசரநிலையில் 1990 அழைக்கவும்."
+};
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function initFirebase(){
+ if(!configured) return false;
+ if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+ auth=firebase.auth(); db=firebase.firestore();
+ auth.onAuthStateChanged(user=>{currentUser=user; render();});
+ return true;
+}
+function nav(){
+ $("#nav").innerHTML=labels[language].map((x,i)=>`<button class="${i===currentPage?"on":""}" onclick="go(${i})">${icons[i]} <span>${x}</span></button>`).join("");
+ const ids=[0,1,3,4,7];
+ $("#bottomNav").innerHTML=ids.map(i=>`<button class="${i===currentPage?"on":""}" onclick="go(${i})"><span>${icons[i]}</span>${labels[language][i].split(" ")[0]}</button>`).join("");
+}
+function go(i){currentPage=i;render();}
+function showAuth(){
+ $("#view").innerHTML=`<section class="card auth"><h1>E-MEDICINE AI</h1><p class="sub">Sign in or create your account</p>
+ <input class="f" id="email" type="email" autocomplete="email" placeholder="Email address">
+ <input class="f" id="password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+ <div class="in"><button class="btn" id="signIn">Sign in</button><button class="btn g" id="signUp">Create account</button></div>
+ <p id="authError" class="error" role="alert"></p></section>`;
+ async function act(create){
+  const email=$("#email").value.trim(), password=$("#password").value;
+  $("#authError").textContent="";
+  try{
+   if(!email||!password) throw new Error("Enter your email and password.");
+   if(create) await auth.createUserWithEmailAndPassword(email,password);
+   else await auth.signInWithEmailAndPassword(email,password);
+  }catch(e){$("#authError").textContent=e.message;}
+ }
+ $("#signIn").onclick=()=>act(false); $("#signUp").onclick=()=>act(true);
+}
+async function render(){
+ nav();
+ if(!configured){$("#view").innerHTML=`<section class="card"><h1>Connect Firebase</h1><p class="sub">Paste your Firebase Web App configuration into FIREBASE_CONFIG in this file, then reload.</p><p class="note">Do not paste an Admin SDK key or any AI API key here. The Firebase Web App config is intended for browser apps; Firestore Security Rules protect user data.</p></section>`;return;}
+ if(!currentUser){showAuth();return;}
+ const v=$("#view");
+ if(currentPage===0){
+  const snap=await db.collection("conversations").where("ownerUid","==",currentUser.uid).orderBy("updatedAt","desc").limit(5).get();
+  v.innerHTML=`<h1>Welcome back</h1><p class="sub">${safe(currentUser.email)}</p>
+  <div class="card hero" style="margin-bottom:14px"><div class="orb"></div><div><h2>AI Health Assistant</h2><p class="mut" style="margin-bottom:10px">Ask general health questions in Sinhala, Tamil or English.</p><button class="btn" onclick="go(1)">Start chatting</button></div></div>
+  <div class="grid"><div class="card"><h2>Recent conversations</h2><div id="recent"></div></div>
+  <div class="card"><h2>Health information</h2><p class="mut">Reviewed educational articles can be added in a future stage.</p></div>
+  <div class="card"><h2>Emergency</h2><p>For an ambulance in Sri Lanka call <b style="color:var(--dng)">1990</b>.</p></div></div><div class="note">${disclaimer[language]}</div>`;
+  $("#recent").innerHTML=snap.empty?'<p class="mut">No conversations yet.</p>':snap.docs.map(d=>`<div class="li" onclick="openConversation('${d.id}')">${safe(d.data().title||"Health conversation")}</div>`).join("");
+ }else if(currentPage===1){await chatPage(v);}
+ else if(currentPage===7){
+  v.innerHTML=`<h1>Settings</h1><div class="card"><p>${safe(currentUser.email)}</p><button class="btn g" id="logout" style="margin-top:12px">Sign out</button></div>`;
+  $("#logout").onclick=()=>auth.signOut();
+ }else{
+  v.innerHTML=`<h1>${labels[language][currentPage]}</h1><div class="card"><p class="mut">This section will be added in the next development stage. Only reviewed health information will be published.</p></div>`;
+ }
+}
+async function chatPage(v){
+ v.innerHTML=`<div class="chat"><div class="card col"><button class="btn" id="newChat">+ New chat</button><div id="history" style="overflow:auto;margin-top:8px"></div></div>
+ <div class="card col"><div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="orb" style="width:44px;height:44px"></div><div><b>AI Health Assistant</b><div class="mut">General health education</div></div></div>
+ <div class="warn" id="emergency" hidden>For an emergency in Sri Lanka, call 1990 or go to the nearest hospital.</div><div class="note">${disclaimer[language]}</div>
+ <div class="msgs" id="messages" aria-live="polite"></div><div class="in"><input id="question" maxlength="2000" placeholder="Ask a general health question…"><button class="btn" id="send">Send</button></div></div></div>`;
+ $("#newChat").onclick=()=>{currentConversationId=null;$("#messages").innerHTML="";};
+ $("#send").onclick=sendMessage;
+ $("#question").onkeydown=e=>{if(e.key==="Enter")sendMessage();};
+ await loadHistory();
+ if(currentConversationId) await loadMessages();
+}
+async function loadHistory(){
+ const snap=await db.collection("conversations").where("ownerUid","==",currentUser.uid).orderBy("updatedAt","desc").limit(30).get();
+ $("#history").innerHTML=snap.empty?'<p class="mut">No chats yet.</p>':snap.docs.map(d=>`<div class="li" onclick="openConversation('${d.id}')">${safe(d.data().title||"Health conversation")}</div>`).join("");
+}
+async function openConversation(id){currentConversationId=id;currentPage=1;await render();}
+function addMessage(role,content){
+ const el=document.createElement("div");el.className="m"+(role==="user"?" u":"");el.textContent=content;$("#messages").appendChild(el);$("#messages").scrollTop=$("#messages").scrollHeight;return el;
+}
+async function loadMessages(){
+ const snap=await db.collection("conversations").doc(currentConversationId).collection("messages").orderBy("createdAt","asc").limit(100).get();
+ $("#messages").innerHTML="";snap.forEach(d=>addMessage(d.data().role,d.data().content));
+}
+async function sendMessage(){
+ const input=$("#question"), send=$("#send"), q=input.value.trim();if(!q||send.disabled)return;
+ if(!CHAT_API_URL.startsWith("https://")){addMessage("assistant","Backend is not connected yet. Deploy the secure chat function and set CHAT_API_URL.");return;}
+ input.value="";send.disabled=true;addMessage("user",q);const pending=addMessage("assistant","Thinking…");
+ try{
+  const token=await currentUser.getIdToken();
+  const response=await fetch(CHAT_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({conversationId:currentConversationId,message:q,language})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Chat request failed");
+  currentConversationId=data.conversationId;pending.textContent=data.reply||"No response received.";if(data.emergency)$("#emergency").hidden=false;
+  await loadHistory();
+ }catch(e){pending.textContent="Sorry, the service is unavailable right now. "+e.message;}
+ finally{send.disabled=false;}
+}
+$("#lang").onchange=e=>{language=e.target.value;document.documentElement.lang=language;render();};
+$("#accountBtn").onclick=()=>{if(currentUser)go(7);else showAuth();};
+$("#menuBtn").onclick=()=>alert("Use the bottom navigation on mobile.");
+if(initFirebase()){}else render();
+</script>
+</body></html>
