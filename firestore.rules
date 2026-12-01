@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /conversations/{conversationId} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow read, delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.ownerUid == request.auth.uid;
+        // Messages are written by the trusted Cloud Function only.
+        allow write: if false;
+      }
+    }
+
+    // Public health content should be added only after clinical review.
+    match /healthArticles/{articleId} {
+      allow read: if resource.data.published == true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
